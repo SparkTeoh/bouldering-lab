@@ -79,6 +79,18 @@ body[data-mode="2"] #views,body[data-mode="2"] #actions{bottom:10px}
 .beat i{font:600 11px ui-monospace,monospace;color:#52716b}.beat.on{background:var(--mint);color:var(--deep);box-shadow:inset 0 0 0 1px #afe0cb}
 .beat.on i{color:var(--green)}h1{text-wrap:balance}
 @media(max-width:450px){.beat{font-size:12px}.beats{gap:4px;margin:0 0 8px}}
+
+/* Netlify's public badge sits at bottom right. Keep the navigation above
+   it and use the second row for progress. Offline copies stay compact. */
+:root:has(script[data-nf-variant="public"]) #foot{
+ display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 36px;
+ gap:7px 12px;padding-block:10px max(16px,env(safe-area-inset-bottom))
+}
+:root:has(script[data-nf-variant="public"]) #foot .quiet{min-height:39px;background:var(--light)}
+:root:has(script[data-nf-variant="public"]) #foot .quiet:hover{background:var(--mint)}
+:root:has(script[data-nf-variant="public"]) #foot .counter{grid-area:2/1;justify-self:start;padding-inline:4px}
+:root:has(script[data-nf-variant="public"]) #foot .counter::before{content:"进度";font:500 12px system-ui}
+:root:has(script[data-nf-variant="public"]) .wide #player{padding-bottom:max(65px,env(safe-area-inset-bottom))}
 </style></head>
 <body>
 <header><div class="logo"><img width="36" height="36" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NCA0MCIgZmlsbD0ibm9uZSI+PHBhdGggZD0iTTMgMzQgMTkgNXExLjUtMi43IDMgMGw0LjEgNy41TDEzLjggMzR6IiBmaWxsPSIjMDg3RTcxIi8+PHBhdGggZD0iTTE4IDM0IDI4LjIgMTZxMS42LTIuOCAzLjIgMEw0MiAzNEgzMWwtMi00LjUtMi41IDQuNXoiIGZpbGw9IiMwODRDNDgiLz48Y2lyY2xlIGN4PSIzNCIgY3k9IjciIHI9IjQuMSIgZmlsbD0iI0Y1NzczQSIvPjwvc3ZnPgo="><b>ClimbLab</b></div><button id="all" data-act="all"></button>
