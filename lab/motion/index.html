@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f7f2"><title>ClimbLab · 攀岩动画课堂</title>
+<link rel="icon" href="MARK_URL"><style>/*CSS*/</style></head>
+<body>
+<header><div class="logo"><img width="36" height="36" alt="" src="MARK_URL"><b>ClimbLab</b></div><button id="all" data-act="all"></button>
+ <nav aria-label="学习模式" id="modes"></nav>
+ <div class="aux"><button id="dyno" data-act="dyno">Dyno</button><button data-act="principles" id="principles"></button><button data-act="log" id="log"></button></div></header>
+<main>
+<section id="left">
+ <div id="scene">
+   <canvas aria-label="攀岩三维演示，可在空白处拖动旋转"></canvas><div id="layer"></div>
+   <div id="views" class="float"></div>
+   <div id="actions" class="float"></div>
+   <div id="zooms" class="float"></div>
+   <div id="angle"></div><div id="inset"></div><div id="tags"></div>
+ </div>
+ <div id="player">
+   <div class="track"><input type="range" aria-label="播放进度" min="0" max="4" step=".001" value="0" id="scrub"><div id="marks"></div></div>
+   <div id="controls"></div>
+ </div>
+</section>
+<aside><div id="title"></div><div id="panel"></div><div id="foot"></div></aside>
+</main>
+<dialog id="dialog"><div class="dialogHead"></div><div id="dialogBody"></div></dialog>
+<div id="toast" role="status"></div>
+<script>/*JS*/</script></body></html>

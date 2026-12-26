@@ -1,44 +1,30 @@
-# 攀岩动作实验室
+# ClimbLab 攀岩动画课堂
 
-一个互动式的攀岩教学网页：看动画学手法脚法，自己拖动手、脚、腰做实验，再用关卡检验。
-内容依照《攀岩技术教本》的教学方式编排，文字和图都是重新写、重新画的。
+[打开课堂](https://bouldering.sparkliang.com/) · [八点对比](https://bouldering.sparkliang.com/#5/compare) · [后挂旗](https://bouldering.sparkliang.com/#26/compare) · [外倾墙](https://bouldering.sparkliang.com/#31) · [Dyno](https://bouldering.sparkliang.com/#dyno/1)
 
-线上版本：https://bouldering.sparkliang.com
+V0 至 V5 共 60 课，另有 10 节 Dyno 专题。每课都提供动作演示、力学解析、同步对比、自由练习与考题。打开「动作对比」可定格关键姿势。主课还能换一种岩点布局或动作条件，比较哪种走法更适合下一步。
 
-## 怎么跑
+学习进度保存在当前浏览器中。模型用几何与简化受力估算解释动作，不能预测个人能耗或真实落地风险。五项原理与动作阶段参考 [Dech 和 Kittel 的研究](https://www.mdpi.com/2411-5142/11/1/103)。详细资料、假设和限制见课堂内的「五大原理」。
 
-没有构建步骤，纯 HTML / CSS / JS。
+## 运行与发布
 
-```bash
-node tools/serve.js
+直接打开仓库根目录的 `index.html` 可以离线使用。建议使用支持 WebGL 2 的浏览器。
+
+修改源码后，用 Node.js 22 在仓库根目录运行以下命令。
+
+```sh
+npm ci --prefix lab
+npm run build --prefix lab
+npm test --prefix lab
+npm run preview --prefix lab
 ```
 
-然后打开 http://localhost:8765 。
+预览地址为 [本机课堂](http://127.0.0.1:18769/)。构建同时更新根目录的 `index.html`、本机离线版 `lab/V0-V5.html` 与 `dist/index.html`。提交时将根目录的 `index.html` 与改动的源码一并提交。Netlify 从 `main` 分支取出已构建的主页，按 `netlify.toml` 仅发布 `dist`。
 
-## 结构
+## 源码位置
 
-| 路径 | 内容 |
-|---|---|
-| `index.html` | 页面骨架，四个分页：课程、实验室、挑战、图鉴 |
-| `css/style.css` | 样式，含深色模式和手机版 |
-| `js/engine.js` | 姿势与受力计算：两段骨骼 IK、重心、各支撑点的负担、开门旋转 |
-| `js/render.js` | 把姿势画成 SVG（从攀岩者背后看墙） |
-| `js/lessons.js` `lessons2.js` `lessons3.js` | 课程与挑战的数据 |
-| `js/coach.js` | 新手第一课、学习路线、口诀与练习建议、自动生成的课后练习 |
-| `js/guide.js` | 图鉴：抓法、踩法、塞法、原理与专栏 |
-| `js/app.js` | 界面与互动 |
-| `tools/check-lessons.js` | 逐帧检查每一课：够不够得到、会不会旋转、各点负担几公斤 |
-| `tools/audit.js` | 找课程设计漏洞：不用技巧也能过关的地方 |
-
-## 改完课程后
-
-```bash
-node tools/check-lessons.js
-node tools/audit.js
-```
-
-## 说明
-
-- 画面上的公斤数是用 60kg 的人、简化的静力模型估算的，用来比较哪种做法比较省力，不是精确测量。
-- 「到岩馆这样练」的练习建议是本项目补充的，不是教本原文。
-- 教本 PDF 不在仓库里。
+- `lab/motion/lessons.txt` 与 `decisions.txt` 存放主课、对比问题和条件变化。
+- `lab/motion/dyno.txt`、`dyno.js` 和 `dynoPanel.js` 负责飞跃动作、腾空轨迹与互动。
+- `lab/motion/core.js`、`forces.js` 和 `stage.js` 负责关节姿势、力学估算和画面。
+- `lab/src/` 提供人物、岩壁、图标及几何工具。Three.js 许可见 `lab/THREE-LICENSE.txt`。
+- `lab/motion/verify.test.js` 检查课程、动作连续性、接触、轨迹与题目。

@@ -1,0 +1,17 @@
+{
+  "name": "climblab",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "node motion/build.mjs",
+    "test": "node --test",
+    "preview": "node motion/serve.mjs"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}
